@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ölçme & Değerlendirme | Sınav Cevap Anahtarı ve Kazanım Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       4 OTOMATİK SÜSLÜ TEMA DEĞİŞKENLERİ
+       ========================================================================== */
+    :root,
+    [data-theme="emerald"] {
+      --bg-base: #06211b;
+      --bg-gradient: radial-gradient(circle at 12% 18%, #0f4c3a 0%, #06211b 52%, #031410 100%);
+      --pattern-color: rgba(212, 175, 55, 0.06);
+      --surface: rgba(11, 46, 37, 0.88);
+      --surface-elevated: rgba(16, 61, 49, 0.94);
+      --surface-input: rgba(5, 25, 20, 0.72);
+      --text-main: #f6f3e8;
+      --text-muted: #b7cfc7;
+      --accent: #e5b94c;
+      --accent-strong: #f4cf6b;
+      --accent-soft: rgba(229, 185, 76, 0.16);
+      --accent-text: #1c1504;
+      --border-ornate: rgba(229, 185, 76, 0.34);
+      --border-subtle: rgba(229, 185, 76, 0.16);
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 235, 175, 0.15);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.18);
+    }
+
+    [data-theme="sapphire"] {
+      --bg-base: #091128;
+      --bg-gradient: radial-gradient(circle at 85% 12%, #1d3573 0%, #0b1636 52%, #050a1a 100%);
+      --pattern-color: rgba(147, 197, 253, 0.06);
+      --surface: rgba(15, 28, 66, 0.88);
+      --surface-elevated: rgba(22, 41, 92, 0.95);
+      --surface-input: rgba(7, 14, 36, 0.74);
+      --text-main: #f1f5ff;
+      --text-muted: #b6c6eb;
+      --accent: #f0c35b;
+      --accent-strong: #ffe08a;
+      --accent-soft: rgba(240, 195, 91, 0.17);
+      --accent-text: #171203;
+      --border-ornate: rgba(147, 197, 253, 0.34);
+      --border-subtle: rgba(147, 197, 253, 0.16);
+      --shadow-card: 0 18px 42px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(191, 219, 254, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.18);
+      --warning: #fcd34d;
+      --warning-bg: rgba(251, 191, 36, 0.18);
+      --danger: #fda4af;
+      --danger-bg: rgba(244, 63, 94, 0.2);
+    }
+
+    [data-theme="sakura"] {
+      --bg-base: #2b0f1d;
+      --bg-gradient: radial-gradient(circle at 20% 15%, #5c203d 0%, #2e1120 55%, #1a0811 100%);
+      --pattern-color: rgba(251, 207, 232, 0.06);
+      --surface: rgba(58, 21, 40, 0.88);
+      --surface-elevated: rgba(77, 28, 53, 0.94);
+      --surface-input: rgba(32, 10, 21, 0.72);
+      --text-main: #fff5f8;
+      --text-muted: #e7bfd0;
+      --accent: #f9a8d4;
+      --accent-strong: #fbcfe8;
+      --accent-soft: rgba(249, 168, 212, 0.18);
+      --accent-text: #2b0919;
+      --border-ornate: rgba(249, 168, 212, 0.36);
+      --border-subtle: rgba(249, 168, 212, 0.16);
+      --shadow-card: 0 18px 42px rgba(18, 4, 11, 0.48), inset 0 1px 0 rgba(253, 242, 248, 0.16);
+      --success: #6ee7b7;
+      --success-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fde047;
+      --warning-bg: rgba(234, 179, 8, 0.2);
+      --danger: #fda4af;
+      --danger-bg: rgba(225, 29, 72, 0.24);
+    }
+
+    [data-theme="amethyst"] {
+      --bg-base: #1b0e2e;
+      --bg-gradient: radial-gradient(circle at 78% 18%, #3f216b 0%, #1d1033 54%, #10071f 100%);
+      --pattern-color: rgba(216, 180, 254, 0.06);
+      --surface: rgba(37, 20, 66, 0.88);
+      --surface-elevated: rgba(50, 28, 87, 0.95);
+      --surface-input: rgba(19, 9, 36, 0.74);
+      --text-main: #f8f5ff;
+      --text-muted: #cbbbe8;
+      --accent: #e9c46a;
+      --accent-strong: #fae19d;
+      --accent-soft: rgba(233, 196, 106, 0.18);
+      --accent-text: #1c1404;
+      --border-ornate: rgba(216, 180, 254, 0.35);
+      --border-subtle: rgba(216, 180, 254, 0.16);
+      --shadow-card: 0 18px 42px rgba(10, 4, 22, 0.52), inset 0 1px 0 rgba(243, 232, 255, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.18);
+      --warning: #fcd34d;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      line-height: 1.5;
+      padding-bottom: 110px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 25px 25px, var(--pattern-color) 2px, transparent 0),
+        radial-gradient(circle at 75px 75px, var(--pattern-color) 2px, transparent 0);
+      background-size: 100px 100px;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* ==========================================================================
+       ÜST BAŞLIK & LOGO (9 KEZ TIKLAMA ALANI)
+       ========================================================================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-ornate);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      position: relative;
+    }
+
+    .topbar::after {
+      content: "✦ ❖ ✦";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: 6px;
+      color: var(--accent);
+      background: var(--bg-base);
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 14px;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .brand-logo:active {
+      transform: scale(0.96);
+    }
+
+    .logo-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent-strong);
+    }
+
+    .brand-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pill {
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-ornate);
+      color: var(--accent-strong);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SÜSLÜ KART YAPISI (KÖŞE TEZHİP SÜSLEMELERİYLE)
+       ========================================================================== */
+    .ornate-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-ornate);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+    }
+
+    .ornate-card::before,
+    .ornate-card::after {
+      content: "❧";
+      position: absolute;
+      font-size: 15px;
+      color: var(--accent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .ornate-card::before {
+      top: 8px;
+      left: 12px;
+    }
+
+    .ornate-card::after {
+      bottom: 8px;
+      right: 12px;
+      transform: rotate(180deg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-ornate);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       BUTONLAR VE FORM ELEMANLARI
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-ornate);
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: var(--accent-text);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.4);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-ornate);
+      background: var(--surface-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       ANA SAYFA DERS LİSTESİ
+       ========================================================================== */
+    .exam-group-box {
+      margin-bottom: 24px;
+    }
+
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-ornate);
+      margin-bottom: 14px;
+    }
+
+    .exam-banner h3 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--accent-strong);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .course-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-ornate);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-strong);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .course-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-done {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    /* ==========================================================================
+       SORU GİRİŞ KARTLARI & EKSİK UYARI VURGUSU
+       ========================================================================== */
+    .question-card {
+      position: relative;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      scroll-margin-top: 90px;
+    }
+
+    .question-card.active-question {
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .question-card.missing-highlight {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 4px var(--danger-bg) !important;
+      animation: shakeWarn 0.42s ease;
+    }
+
+    @keyframes shakeWarn {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .q-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-number-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-ornate);
+    }
+
+    .options-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .opt-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-ornate);
+      background: var(--surface-input);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.selected {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: var(--accent-text);
+      border-color: transparent;
+      transform: scale(1.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .kazanim-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .kazanim-row {
+        flex-direction: column;
+      }
+    }
+
+    .alert-banner {
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      color: #ffe4e6;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success);
+      color: #d1fae5;
+    }
+
+    /* ==========================================================================
+       MOBİL HIZLI GİRİŞ ÇUBUĞU (STICKY QUICK KEYPAD)
+       ========================================================================== */
+    .mobile-quick-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: var(--surface-elevated);
+      border-top: 1.5px solid var(--accent);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: none;
+    }
+
+    .mobile-quick-bar.visible {
+      display: block;
+    }
+
+    .mq-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mq-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .mq-keys-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .mq-key {
+      height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-ornate);
+      background: var(--surface-input);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .mq-key.active-opt {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       YÖNETİCİ PANELİ: TUT-BIRAK SIRALAMA & CHIPS
+       ========================================================================== */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface-input);
+      border: 1px solid var(--border-ornate);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .chip-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .draggable-exam-block {
+      border: 1.5px solid var(--border-ornate);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: rgba(0, 0, 0, 0.18);
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .draggable-exam-block.dragging {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .draggable-course-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: grab;
+    }
+
+    .draggable-course-item.dragging {
+      opacity: 0.45;
+      border-color: var(--accent);
+    }
+
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .drag-dots {
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -2px;
+    }
+
+    /* ==========================================================================
+       LOG TABLOSU
+       ========================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ÜST BAŞLIK -->
+    <header class="topbar">
+      <div class="brand-logo" id="secretLogoBtn" title="Ölçme & Değerlendirme">
+        <div class="logo-emblem">⚜️</div>
+        <div class="brand-title-wrap">
+          <h1>Ölçme & Değerlendirme</h1>
+          <p>Sınav Cevap Anahtarı ve Kazanım Portalı</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="theme-pill" id="activeThemeBadge">✨ Tema Yükleniyor</span>
+        <button type="button" class="btn btn-sm" id="refreshCloudBtn" title="Veritabanından en güncel durumu çek">🔄 Yenile</button>
+        <button type="button" class="btn btn-sm hidden" id="backHomeBtn">🏠 Ana Sayfa</button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         1. ANA SAYFA GÖRÜNÜMÜ (DERSLER LİSTESİ)
+         ====================================================================== -->
+    <main id="homeView">
+      <div class="ornate-card">
+        <div class="section-header">
+          <h2 class="section-title">📜 Aktif Sınavlar ve Ders Listesi</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted);" id="clientIpIndicator">Bağlantı kuruluyor...</span>
+        </div>
+        <div id="homeExamsContainer">
+          <p style="color:var(--text-muted); text-align:center; padding:24px;">⏳ Sınav ve ders bilgileri yükleniyor...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         2. ÖĞRETMEN SORU & KAZANIM GİRİŞ EKRANI
+         ====================================================================== -->
+    <section id="editorView" class="hidden">
+      <div class="ornate-card">
+        <div class="section-header">
+          <div>
+            <div style="font-size:0.8rem; color:var(--accent); font-weight:700;" id="editorExamSubtitle">Sınav</div>
+            <h2 class="section-title" id="editorCourseTitle">Ders Adı</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="jumpFirstMissingBtn">⚠️ İlk Eksiğe Git</button>
+            <button type="button" class="btn btn-primary btn-sm" id="saveAnswersTopBtn">💾 Cevapları Kaydet</button>
+          </div>
+        </div>
+
+        <div id="editorAlertBox" class="hidden"></div>
+
+        <div id="questionsContainer"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="cancelEditBtn">← Ders Listesine Dön</button>
+          <button type="button" class="btn btn-primary" id="saveAnswersBottomBtn">💾 Tümünü Kaydet ve Tamamla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. GİZLİ YÖNETİCİ AYARLAR PANELİ (LOGOYA 9 KEZ BASINCA AÇILIR)
+         ====================================================================== -->
+    <section id="adminView" class="hidden">
+      <div class="ornate-card">
+        <div class="section-header">
+          <h2 class="section-title">👑 Yönetici Ayarlar Sekmesi</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="downloadAllCsvBtn">📥 Tüm Sınavları CSV İndir</button>
+            <button type="button" class="btn btn-sm" id="closeAdminBtn">✕ Paneli Kapat</button>
+          </div>
+        </div>
+
+        <!-- Yeni Sınav / Ders Ekleme Formu -->
+        <div style="background:rgba(0,0,0,0.18); border:1px solid var(--border-subtle); border-radius:16px; padding:16px; margin-bottom:20px;">
+          <h3 style="margin:0 0 12px; font-size:0.95rem; color:var(--accent-strong);">➕ Yeni Sınav ve Ders Tanımla</h3>
+          
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">Hızlı Ders Seçimi (Otomatik Emojili):</div>
+            <div class="quick-chips" id="quickCourseChips"></div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="input-group">
+              <label for="adminExamInput">Sınav Adı</label>
+              <input type="text" id="adminExamInput" placeholder="Örn: 1. Dönem 1. Ortak Sınav" />
+            </div>
+            <div class="input-group">
+              <label for="adminCourseInput">Ders Adı</label>
+              <input type="text" id="adminCourseInput" placeholder="Örn: Matematik veya Tarih" />
+            </div>
+            <div class="input-group">
+              <label for="adminCountInput">Soru Sayısı</label>
+              <input type="number" id="adminCountInput" min="1" max="120" value="20" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="addCourseBtn">✨ Sınav / Dersi Ekle</button>
+        </div>
+
+        <!-- Tut-Bırak Sıralama Alanı -->
+        <div style="margin-bottom:22px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:0.98rem; color:var(--accent-strong);">↕️ Sınav ve Ders Öncelik Sıralaması (Tut-Bırak)</h3>
+            <span style="font-size:0.76rem; color:var(--text-muted);">En üstteki sınav ve ilk dersi CSV çıktısında en başta yer alır.</span>
+          </div>
+          <div id="adminSortableContainer"></div>
+        </div>
+
+        <!-- Sistem Giriş ve İşlem Logları -->
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:0.98rem; color:var(--accent-strong);">🛡️ IP ve İşlem Kayıtları (Loglar)</h3>
+            <button type="button" class="btn btn-danger btn-sm" id="clearLogsBtn">🗑️ Logları Temizle</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarih / Saat</th>
+                  <th>IP Adresi / İstemci</th>
+                  <th>İşlem Türü</th>
+                  <th>Detay (Sınav / Ders / Doldurulan Sorular)</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ARKA PLAN SES OYNATICI (DERS SEÇİLİNCE BAŞLAR, KAPANMAZ) -->
+  <audio id="bgCourseAudio" src="https://raw.githubusercontent.com/yusufismailkizilkaya/ses786/refs/heads/sesler/kuffar.mp3" preload="auto"></audio>
+
+  <!-- MOBİL HIZLI GİRİŞ ÇUBUĞU (STICKY QUICK KEYPAD) -->
+  <div class="mobile-quick-bar" id="mobileQuickBar">
+    <div class="mq-inner">
+      <div class="mq-status-row">
+        <span style="font-weight:800; color:var(--accent-strong);" id="mqActiveLabel">Soru 1 Seçili</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-sm" id="mqCopyPrevKazanimBtn" title="Üstteki sorunun kazanımını kopyala">📋 Üstteki Kazanım</button>
+          <button type="button" class="btn btn-sm" id="mqPrevQBtn">◀</button>
+          <button type="button" class="btn btn-sm" id="mqNextQBtn">▶</button>
+        </div>
+      </div>
+      <div class="mq-keys-row" id="mqKeysRow">
+        <button type="button" class="mq-key" data-mq-opt="A">A</button>
+        <button type="button" class="mq-key" data-mq-opt="B">B</button>
+        <button type="button" class="mq-key" data-mq-opt="C">C</button>
+        <button type="button" class="mq-key" data-mq-opt="D">D</button>
+        <button type="button" class="mq-key" data-mq-opt="E">E</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         FIREBASE REALTIME DATABASE BAĞLANTISI
+         ======================================================================== */
+      const FIREBASE_DB_URL = "https://sinavkazanimlaricevapanahtari-default-rtdb.firebaseio.com";
+
+      /* ========================================================================
+         1. OTOMATİK TEMA DEĞİŞTİRİCİ (HER GİRİŞTE FARKLI SÜSLÜ TEMA)
+         ======================================================================== */
+      const THEMES = [
+        { id: "emerald", label: "🌿 Zümrüt & Altın Tezhip" },
+        { id: "sapphire", label: "🌌 Gece Safiri & Yıldız" },
+        { id: "sakura", label: "🌸 Bahar Kiraz Çiçeği" },
+        { id: "amethyst", label: "👑 Kraliyet Ametisti" }
+      ];
+
+      function applyRotatingTheme() {
+        const lastIdxRaw = localStorage.getItem("od_last_theme_idx");
+        let nextIdx = 0;
+        if (lastIdxRaw !== null) {
+          const parsed = parseInt(lastIdxRaw, 10);
+          nextIdx = isNaN(parsed) ? 0 : (parsed + 1) % THEMES.length;
+        }
+        localStorage.setItem("od_last_theme_idx", String(nextIdx));
+        const chosen = THEMES[nextIdx];
+        document.documentElement.setAttribute("data-theme", chosen.id);
+        const badge = document.getElementById("activeThemeBadge");
+        if (badge) badge.textContent = chosen.label;
+      }
+
+      /* ========================================================================
+         2. DERS EMOJİ EŞLEŞTİRME (BAŞINA VE SONUNA OTOMATİK EMOJİ)
+         ======================================================================== */
+      const COURSE_EMOJIS = [
+        { key: "türk dili ve edebiyatı", emoji: "📖", label: "Türk Dili ve Edebiyatı" },
+        { key: "türkçe", emoji: "📚", label: "Türkçe" },
+        { key: "tarih", emoji: "🏛️", label: "Tarih" },
+        { key: "coğrafya", emoji: "🌍", label: "Coğrafya" },
+        { key: "felsefe", emoji: "🤔", label: "Felsefe" },
+        { key: "psikoloji", emoji: "🧠", label: "Psikoloji" },
+        { key: "sosyoloji", emoji: "👥", label: "Sosyoloji" },
+        { key: "mantık", emoji: "🧩", label: "Mantık" },
+        { key: "din kültürü ve ahlak bilgisi", emoji: "🕌", label: "Din Kültürü ve Ahlak Bilgisi" },
+        { key: "din kültürü", emoji: "🕌", label: "Din Kültürü ve Ahlak Bilgisi" },
+        { key: "matematik", emoji: "➗", label: "Matematik" },
+        { key: "geometri", emoji: "📐", label: "Geometri" },
+        { key: "fizik", emoji: "⚛️", label: "Fizik" },
+        { key: "kimya", emoji: "🧪", label: "Kimya" },
+        { key: "biyoloji", emoji: "🧬", label: "Biyoloji" }
+      ];
+
+      function formatCourseDisplayName(rawName) {
+        const clean = String(rawName || "").trim();
+        if (!clean) return "";
+        const lower = clean.toLocaleLowerCase("tr-TR");
+        for (const item of COURSE_EMOJIS) {
+          if (lower === item.key || lower.includes(item.key)) {
+            const stripped = clean.replace(new RegExp(item.emoji, "g"), "").trim();
+            return `${item.emoji} ${stripped} ${item.emoji}`;
+          }
+        }
+        return clean;
+      }
+
+      /* ========================================================================
+         3. BULUT VERİTABANI OKUMA / YAZMA & LOG SİSTEMİ
+         ======================================================================== */
+      const LOCAL_BACKUP_KEY = "od_exam_portal_backup_v4";
+      let appData = { exams: [] };
+      let appLogs = [];
+      let clientIpAddress = "Tespit ediliyor...";
+      let activeEdit = null;
+      let logoClickCount = 0;
+      let logoClickTimer = null;
+
+      function normalizeExamStructure(rawExams) {
+        if (!Array.isArray(rawExams)) return [];
+        return rawExams.map((ex) => ({
+          id: ex.id || "exam_" + Date.now(),
+          title: ex.title || "İsimsiz Sınav",
+          courses: Array.isArray(ex.courses)
+            ? ex.courses.map((c) => {
+                const count = Math.max(1, parseInt(c.questionCount, 10) || 1);
+                const rawAns = Array.isArray(c.answers) ? c.answers : [];
+                const normalizedAns = Array.from({ length: count }, (_, idx) => ({
+                  opt: rawAns[idx] && rawAns[idx].opt ? rawAns[idx].opt : "",
+                  kazanim: rawAns[idx] && rawAns[idx].kazanim ? rawAns[idx].kazanim : ""
+                }));
+                return {
+                  id: c.id || "crs_" + Date.now(),
+                  name: c.name || "Ders",
+                  questionCount: count,
+                  answers: normalizedAns,
+                  completed: Boolean(c.completed),
+                  updatedAt: c.updatedAt || null
+                };
+              })
+            : []
+        }));
+      }
+
+      async function fetchCloudState() {
+        const indicator = document.getElementById("clientIpIndicator");
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/portalState.json`);
+          if (!res.ok) throw new Error("Firebase okuma hatası: " + res.status);
+          const data = await res.json();
+
+          if (data && Array.isArray(data.exams)) {
+            appData = { exams: normalizeExamStructure(data.exams) };
+            localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appData));
+          } else {
+            const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+            if (cached) {
+              const parsed = JSON.parse(cached);
+              appData = { exams: normalizeExamStructure(parsed.exams) };
+            } else {
+              appData = { exams: [] };
+            }
+          }
+          if (indicator && !clientIpAddress.startsWith("Tespit")) {
+            indicator.textContent = "🟢 Bulut Bağlı • " + clientIpAddress;
+          }
+        } catch (err) {
+          console.error("Bulut verisi çekilemedi, yerel yedeğe bakılıyor:", err);
+          try {
+            const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+            if (cached) {
+              const parsed = JSON.parse(cached);
+              appData = { exams: normalizeExamStructure(parsed.exams) };
+            }
+          } catch (e) {}
+          if (indicator && !clientIpAddress.startsWith("Tespit")) {
+            indicator.textContent = "🟠 Yerel Mod • " + clientIpAddress;
+          }
+        }
+      }
+
+      async function saveCloudState() {
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appData));
+        const indicator = document.getElementById("clientIpIndicator");
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/portalState.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(appData)
+          });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+              alert("Firebase Yazma İzni Kapalı (Hata " + res.status + "). Firebase Console > Rules sekmesinden .write: true yapıp Publish butonuna basın.");
+            }
+            throw new Error("Firebase yazma hatası: " + res.status);
+          }
+          if (indicator) indicator.textContent = "🟢 Buluta Kaydedildi • " + clientIpAddress;
+        } catch (err) {
+          console.error("Buluta kaydedilemedi:", err);
+          if (indicator) indicator.textContent = "🟠 Yerel Kayıt • " + clientIpAddress;
+        }
+      }
+
+      async function fetchCloudLogs() {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/portalLogs.json`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            appLogs = Object.values(data).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          } else {
+            appLogs = [];
+          }
+        } catch (err) {
+          console.error("Loglar çekilemedi:", err);
+        }
+      }
+
+      function formatNowTR() {
+        const d = new Date();
+        return d.toLocaleString("tr-TR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      async function addLog(action, detail) {
+        const entry = {
+          ts: Date.now(),
+          time: formatNowTR(),
+          ip: clientIpAddress,
+          action,
+          detail
+        };
+        appLogs.unshift(entry);
+        if (!document.getElementById("adminView").classList.contains("hidden")) {
+          renderLogsTable();
+        }
+        try {
+          await fetch(`${FIREBASE_DB_URL}/portalLogs.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+        } catch (err) {
+          console.error("Log buluta yazılamadı:", err);
+        }
+      }
+
+      async function detectClientIp() {
+        const indicator = document.getElementById("clientIpIndicator");
+        try {
+          const res = await fetch("https://api.ipify.org?format=json");
+          const data = await res.json();
+          if (data && data.ip) {
+            clientIpAddress = data.ip;
+          } else {
+            clientIpAddress = "Yerel İstemci (" + navigator.platform + ")";
+          }
+        } catch (err) {
+          let localId = localStorage.getItem("od_client_fallback_id");
+          if (!localId) {
+            localId = "Cihaz-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+            localStorage.setItem("od_client_fallback_id", localId);
+          }
+          clientIpAddress = localId + " (" + (navigator.platform || "Tarayıcı") + ")";
+        }
+        if (indicator) indicator.textContent = "🟢 Bulut Bağlı • " + clientIpAddress;
+        addLog("Siteye Giriş", "Kullanıcı portalı görüntüledi.");
+      }
+
+      /* ========================================================================
+         4. GÖRÜNÜM YÖNETİMİ VE LOGOYA 9 KEZ BASMA KONTROLÜ
+         ======================================================================== */
+      async function showView(viewName) {
+        const homeView = document.getElementById("homeView");
+        const editorView = document.getElementById("editorView");
+        const adminView = document.getElementById("adminView");
+        const backHomeBtn = document.getElementById("backHomeBtn");
+        const mobileQuickBar = document.getElementById("mobileQuickBar");
+
+        homeView.classList.add("hidden");
+        editorView.classList.add("hidden");
+        adminView.classList.add("hidden");
+        mobileQuickBar.classList.remove("visible");
+
+        if (viewName === "home") {
+          homeView.classList.remove("hidden");
+          backHomeBtn.classList.add("hidden");
+          activeEdit = null;
+          await fetchCloudState();
+          renderHomeView();
+        } else if (viewName === "editor") {
+          editorView.classList.remove("hidden");
+          backHomeBtn.classList.remove("hidden");
+          mobileQuickBar.classList.add("visible");
+        } else if (viewName === "admin") {
+          adminView.classList.remove("hidden");
+          backHomeBtn.classList.remove("hidden");
+          activeEdit = null;
+          await Promise.all([fetchCloudState(), fetchCloudLogs()]);
+          renderAdminPanel();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("secretLogoBtn").addEventListener("click", function () {
+        logoClickCount++;
+        clearTimeout(logoClickTimer);
+        logoClickTimer = setTimeout(() => {
+          logoClickCount = 0;
+        }, 2500);
+
+        if (logoClickCount >= 9) {
+          logoClickCount = 0;
+          addLog("Yönetici Paneli Açıldı", "Logoya 9 kez ardışık tıklama ile giriş yapıldı.");
+          showView("admin");
+        }
+      });
+
+      document.getElementById("refreshCloudBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("refreshCloudBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳...";
+        await fetchCloudState();
+        if (!document.getElementById("homeView").classList.contains("hidden")) {
+          renderHomeView();
+        } else if (!document.getElementById("adminView").classList.contains("hidden")) {
+          await fetchCloudLogs();
+          renderAdminPanel();
+        }
+        btn.disabled = false;
+        btn.textContent = "🔄 Yenile";
+      });
+
+      document.getElementById("backHomeBtn").addEventListener("click", () => showView("home"));
+      document.getElementById("closeAdminBtn").addEventListener("click", () => showView("home"));
+      document.getElementById("cancelEditBtn").addEventListener("click", () => showView("home"));
+
+      /* ========================================================================
+         5. ANA SAYFA RENDER (DERSLER, DURUM ETİKETLERİ VE TİK İŞARETLERİ)
+         ======================================================================== */
+      function renderHomeView() {
+        const container = document.getElementById("homeExamsContainer");
+        if (!appData.exams.length) {
+          container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px;">Henüz tanımlanmış bir sınav veya ders bulunmuyor.</p>`;
+          return;
+        }
+
+        container.innerHTML = appData.exams.map((exam) => {
+          const coursesHtml = exam.courses.map((course) => {
+            const filledCount = course.answers.filter((a) => a.opt && a.kazanim.trim()).length;
+            const isComplete = course.completed && filledCount === course.questionCount;
+            const displayName = formatCourseDisplayName(course.name);
+
+            const statusBadge = isComplete
+              ? `<span class="status-badge status-done">✅ Dolduruldu (${filledCount}/${course.questionCount})</span>`
+              : `<span class="status-badge status-pending">⏳ ${escapeHtml(course.name)} dersi doldurulmadı — Bekleniyor (${filledCount}/${course.questionCount})</span>`;
+
+            return `
+              <div class="course-card" data-open-exam="${exam.id}" data-open-course="${course.id}">
+                <div class="course-card-title">${escapeHtml(displayName)}</div>
+                <div class="course-meta">
+                  <span>📝 ${course.questionCount} Soru</span>
+                  ${course.updatedAt ? `<span>🕒 ${escapeHtml(course.updatedAt)}</span>` : ""}
+                </div>
+                <div>${statusBadge}</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="exam-group-box">
+              <div class="exam-banner">
+                <h3>✨ ${escapeHtml(exam.title)}</h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);">${exam.courses.length} Ders</span>
+              </div>
+              <div class="course-grid">
+                ${coursesHtml || `<p style="color:var(--text-muted);">Bu sınava henüz ders eklenmedi.</p>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("homeExamsContainer").addEventListener("click", async (e) => {
+        const card = e.target.closest(".course-card");
+        if (!card) return;
+
+        // Derse tıklanınca ses başlar ve kapanmaz
+        const bgAudio = document.getElementById("bgCourseAudio");
+        if (bgAudio && bgAudio.paused) {
+          bgAudio.play().catch(() => {});
+        }
+
+        await openCourseEditor(card.dataset.openExam, card.dataset.openCourse);
+      });
+
+      /* ========================================================================
+         6. ÖĞRETMEN SORU & KAZANIM EDİTÖRÜ + MOBİL HIZLI GİRİŞ ÇUBUĞU
+         ======================================================================== */
+      async function openCourseEditor(examId, courseId) {
+        await fetchCloudState();
+        const exam = appData.exams.find((ex) => ex.id === examId);
+        if (!exam) return;
+        const course = exam.courses.find((c) => c.id === courseId);
+        if (!course) return;
+
+        activeEdit = {
+          examId,
+          courseId,
+          activeQIndex: 0,
+          draftAnswers: course.answers.map((a) => ({ opt: a.opt || "", kazanim: a.kazanim || "" }))
+        };
+
+        document.getElementById("editorExamSubtitle").textContent = "📌 " + exam.title;
+        document.getElementById("editorCourseTitle").textContent = formatCourseDisplayName(course.name);
+        hideEditorAlert();
+        renderQuestionsList();
+        updateMobileQuickBar();
+        showView("editor");
+      }
+
+      function renderQuestionsList() {
+        if (!activeEdit) return;
+        const container = document.getElementById("questionsContainer");
+
+        container.innerHTML = activeEdit.draftAnswers.map((ans, idx) => {
+          const isActive = idx === activeEdit.activeQIndex;
+          const optsHtml = ["A", "B", "C", "D", "E"].map((letter) => `
+            <button type="button"
+              class="opt-btn ${ans.opt === letter ? "selected" : ""}"
+              data-q-idx="${idx}"
+              data-opt="${letter}">${letter}</button>
+          `).join("");
+
+          const copyBtnHtml = idx > 0
+            ? `<button type="button" class="btn btn-sm" data-copy-prev="${idx}" title="Üstteki sorunun kazanımını al">⬆️ Yukarıdaki Kazanımın Aynısı</button>`
+            : "";
+
+          return `
+            <div class="question-card ${isActive ? "active-question" : ""}" id="qCard_${idx}" data-select-q="${idx}">
+              <div class="q-top-row">
+                <span class="q-number-pill">Soru ${idx + 1}</span>
+                <div class="options-row">${optsHtml}</div>
+              </div>
+              <div class="kazanim-row">
+                <input type="text"
+                  data-kazanim-idx="${idx}"
+                  value="${escapeHtml(ans.kazanim)}"
+                  placeholder="${idx + 1}. sorunun kazanımını yazınız..." />
+                ${copyBtnHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function setActiveQuestion(idx, shouldScroll = false) {
+        if (!activeEdit) return;
+        const total = activeEdit.draftAnswers.length;
+        activeEdit.activeQIndex = Math.max(0, Math.min(total - 1, idx));
+
+        document.querySelectorAll(".question-card").forEach((el, i) => {
+          el.classList.toggle("active-question", i === activeEdit.activeQIndex);
+        });
+
+        updateMobileQuickBar();
+
+        if (shouldScroll) {
+          const targetCard = document.getElementById("qCard_" + activeEdit.activeQIndex);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+
+      function updateMobileQuickBar() {
+        if (!activeEdit) return;
+        const idx = activeEdit.activeQIndex;
+        const total = activeEdit.draftAnswers.length;
+        const currentAns = activeEdit.draftAnswers[idx];
+
+        document.getElementById("mqActiveLabel").textContent = `Soru ${idx + 1} / ${total}`;
+        document.getElementById("mqCopyPrevKazanimBtn").disabled = idx === 0;
+
+        document.querySelectorAll("#mqKeysRow .mq-key").forEach((btn) => {
+          btn.classList.toggle("active-opt", btn.dataset.mqOpt === currentAns.opt);
+        });
+      }
+
+      function selectOptionForQuestion(qIdx, letter, autoAdvance = false) {
+        if (!activeEdit || !activeEdit.draftAnswers[qIdx]) return;
+        activeEdit.draftAnswers[qIdx].opt = letter;
+
+        const card = document.getElementById("qCard_" + qIdx);
+        if (card) {
+          card.classList.remove("missing-highlight");
+          card.querySelectorAll(".opt-btn").forEach((b) => {
+            b.classList.toggle("selected", b.dataset.opt === letter);
+          });
+        }
+
+        if (autoAdvance && qIdx + 1 < activeEdit.draftAnswers.length) {
+          setActiveQuestion(qIdx + 1, true);
+        } else {
+          setActiveQuestion(qIdx, false);
+        }
+      }
+
+      function copyPreviousKazanim(qIdx) {
+        if (!activeEdit || qIdx <= 0) return;
+        const prevText = activeEdit.draftAnswers[qIdx - 1].kazanim || "";
+        activeEdit.draftAnswers[qIdx].kazanim = prevText;
+
+        const inputEl = document.querySelector(`input[data-kazanim-idx="${qIdx}"]`);
+        if (inputEl) {
+          inputEl.value = prevText;
+          inputEl.focus();
+        }
+        const card = document.getElementById("qCard_" + qIdx);
+        if (card && prevText.trim()) card.classList.remove("missing-highlight");
+      }
+
+      const questionsContainer = document.getElementById("questionsContainer");
+
+      questionsContainer.addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".opt-btn");
+        if (optBtn) {
+          const qIdx = parseInt(optBtn.dataset.qIdx, 10);
+          selectOptionForQuestion(qIdx, optBtn.dataset.opt, false);
+          return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-prev]");
+        if (copyBtn) {
+          const qIdx = parseInt(copyBtn.dataset.copyPrev, 10);
+          copyPreviousKazanim(qIdx);
+          setActiveQuestion(qIdx, false);
+          return;
+        }
+
+        const card = e.target.closest(".question-card");
+        if (card) {
+          setActiveQuestion(parseInt(card.dataset.selectQ, 10), false);
+        }
+      });
+
+      questionsContainer.addEventListener("input", (e) => {
+        if (e.target.matches("input[data-kazanim-idx]")) {
+          const qIdx = parseInt(e.target.dataset.kazanimIdx, 10);
+          if (activeEdit && activeEdit.draftAnswers[qIdx]) {
+            activeEdit.draftAnswers[qIdx].kazanim = e.target.value;
+            if (e.target.value.trim() && activeEdit.draftAnswers[qIdx].opt) {
+              const card = document.getElementById("qCard_" + qIdx);
+              if (card) card.classList.remove("missing-highlight");
+            }
+          }
+        }
+      });
+
+      questionsContainer.addEventListener("focusin", (e) => {
+        if (e.target.matches("input[data-kazanim-idx]")) {
+          const qIdx = parseInt(e.target.dataset.kazanimIdx, 10);
+          setActiveQuestion(qIdx, false);
+        }
+      });
+
+      document.getElementById("mqKeysRow").addEventListener("click", (e) => {
+        const key = e.target.closest(".mq-key");
+        if (!key || !activeEdit) return;
+        selectOptionForQuestion(activeEdit.activeQIndex, key.dataset.mqOpt, true);
+      });
+
+      document.getElementById("mqCopyPrevKazanimBtn").addEventListener("click", () => {
+        if (!activeEdit || activeEdit.activeQIndex <= 0) return;
+        copyPreviousKazanim(activeEdit.activeQIndex);
+      });
+
+      document.getElementById("mqPrevQBtn").addEventListener("click", () => {
+        if (!activeEdit) return;
+        setActiveQuestion(activeEdit.activeQIndex - 1, true);
+      });
+
+      document.getElementById("mqNextQBtn").addEventListener("click", () => {
+        if (!activeEdit) return;
+        setActiveQuestion(activeEdit.activeQIndex + 1, true);
+      });
+
+      /* ========================================================================
+         7. EKSİK SORU UYARI, OTOMATİK KAYDIRMA VE BULUTA KAYDETME
+         ======================================================================== */
+      function showEditorAlert(type, message) {
+        const box = document.getElementById("editorAlertBox");
+        box.className = "alert-banner " + (type === "danger" ? "alert-danger" : "alert-success");
+        box.innerHTML = `<span>${message}</span>`;
+        box.classList.remove("hidden");
+      }
+
+      function hideEditorAlert() {
+        const box = document.getElementById("editorAlertBox");
+        box.classList.add("hidden");
+      }
+
+      function findMissingQuestions() {
+        if (!activeEdit) return [];
+        const missing = [];
+        activeEdit.draftAnswers.forEach((ans, idx) => {
+          const noOpt = !ans.opt;
+          const noKazanim = !ans.kazanim || !ans.kazanim.trim();
+          if (noOpt || noKazanim) {
+            missing.push({ idx, noOpt, noKazanim });
+          }
+        });
+        return missing;
+      }
+
+      function scrollToFirstMissing(missingList) {
+        if (!missingList.length) return;
+        document.querySelectorAll(".question-card").forEach((c) => c.classList.remove("missing-highlight"));
+
+        missingList.forEach((m) => {
+          const c = document.getElementById("qCard_" + m.idx);
+          if (c) c.classList.add("missing-highlight");
+        });
+
+        const first = missingList[0];
+        setActiveQuestion(first.idx, true);
+
+        if (!first.noOpt && first.noKazanim) {
+          setTimeout(() => {
+            const inp = document.querySelector(`input[data-kazanim-idx="${first.idx}"]`);
+            if (inp) inp.focus();
+          }, 350);
+        }
+      }
+
+      document.getElementById("jumpFirstMissingBtn").addEventListener("click", () => {
+        const missing = findMissingQuestions();
+        if (!missing.length) {
+          showEditorAlert("success", "🎉 Harika! Tüm soruların şıkları ve kazanımları eksiksiz doldurulmuş.");
+          return;
+        }
+        showEditorAlert(
+          "danger",
+          `⚠️ Toplam ${missing.length} soruda eksik bilgi var (İlk eksik: Soru ${missing[0].idx + 1}).`
+        );
+        scrollToFirstMissing(missing);
+      });
+
+      async function handleSaveCourseAnswers() {
+        if (!activeEdit) return;
+        const topBtn = document.getElementById("saveAnswersTopBtn");
+        const bottomBtn = document.getElementById("saveAnswersBottomBtn");
+        topBtn.disabled = true;
+        bottomBtn.disabled = true;
+
+        try {
+          await fetchCloudState();
+          const exam = appData.exams.find((ex) => ex.id === activeEdit.examId);
+          const course = exam ? exam.courses.find((c) => c.id === activeEdit.courseId) : null;
+          if (!exam || !course) return;
+
+          const missing = findMissingQuestions();
+          const filledQuestions = [];
+          activeEdit.draftAnswers.forEach((a, i) => {
+            if (a.opt || a.kazanim.trim()) filledQuestions.push(i + 1);
+          });
+
+          course.answers = activeEdit.draftAnswers.map((a) => ({
+            opt: a.opt,
+            kazanim: a.kazanim.trim()
+          }));
+          course.updatedAt = formatNowTR();
+          course.completed = missing.length === 0;
+          await saveCloudState();
+
+          if (missing.length > 0) {
+            await addLog(
+              "Kısmi Kayıt (Eksik Var)",
+              `${exam.title} → ${course.name} | Doldurulan sorular: [${filledQuestions.join(", ") || "Yok"}] | Eksik: ${missing.length} soru`
+            );
+            showEditorAlert(
+              "danger",
+              `⚠️ ${missing.length} soruda şık veya kazanım eksik! İlk eksik olan Soru ${missing[0].idx + 1} üzerine kaydırıldı.`
+            );
+            scrollToFirstMissing(missing);
+            return;
+          }
+
+          await addLog(
+            "Ders Tamamlandı",
+            `${exam.title} → ${course.name} | Tüm sorular (${course.questionCount}/${course.questionCount}) kaydedildi.`
+          );
+          await showView("home");
+        } finally {
+          topBtn.disabled = false;
+          bottomBtn.disabled = false;
+        }
+      }
+
+      document.getElementById("saveAnswersTopBtn").addEventListener("click", handleSaveCourseAnswers);
+      document.getElementById("saveAnswersBottomBtn").addEventListener("click", handleSaveCourseAnswers);
+
+      /* ========================================================================
+         8. YÖNETİCİ PANELİ: DERS EKLEME, TUT-BIRAK SIRALAMA & LOGLAR
+         ======================================================================== */
+      function renderQuickCourseChips() {
+        const container = document.getElementById("quickCourseChips");
+        const uniqueLabels = [
+          "Türkçe",
+          "Türk Dili ve Edebiyatı",
+          "Tarih",
+          "Coğrafya",
+          "Felsefe",
+          "Psikoloji",
+          "Sosyoloji",
+          "Mantık",
+          "Din Kültürü ve Ahlak Bilgisi",
+          "Matematik",
+          "Geometri",
+          "Fizik",
+          "Kimya",
+          "Biyoloji"
+        ];
+        container.innerHTML = uniqueLabels.map((lbl) => `
+          <button type="button" class="chip-btn" data-chip-course="${escapeHtml(lbl)}">${escapeHtml(formatCourseDisplayName(lbl))}</button>
+        `).join("");
+      }
+
+      document.getElementById("quickCourseChips").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-chip-course]");
+        if (!chip) return;
+        document.getElementById("adminCourseInput").value = chip.dataset.chipCourse;
+      });
+
+      document.getElementById("addCourseBtn").addEventListener("click", async () => {
+        const examTitle = document.getElementById("adminExamInput").value.trim();
+        const courseName = document.getElementById("adminCourseInput").value.trim();
+        const qCount = parseInt(document.getElementById("adminCountInput").value, 10);
+
+        if (!examTitle || !courseName || isNaN(qCount) || qCount < 1) {
+          alert("Lütfen sınav adı, ders adı ve geçerli bir soru sayısı giriniz.");
+          return;
+        }
+
+        const addBtn = document.getElementById("addCourseBtn");
+        addBtn.disabled = true;
+
+        try {
+          await fetchCloudState();
+          let exam = appData.exams.find(
+            (ex) => ex.title.toLocaleLowerCase("tr-TR") === examTitle.toLocaleLowerCase("tr-TR")
+          );
+
+          if (!exam) {
+            exam = {
+              id: "exam_" + Date.now(),
+              title: examTitle,
+              courses: []
+            };
+            appData.exams.push(exam);
+          }
+
+          exam.courses.push({
+            id: "crs_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
+            name: courseName,
+            questionCount: qCount,
+            answers: Array.from({ length: qCount }, () => ({ opt: "", kazanim: "" })),
+            completed: false,
+            updatedAt: null
+          });
+
+          await saveCloudState();
+          await addLog("Sınav/Ders Eklendi", `${examTitle} → ${courseName} (${qCount} soru)`);
+          document.getElementById("adminCourseInput").value = "";
+          renderAdminSortableList();
+        } finally {
+          addBtn.disabled = false;
+        }
+      });
+
+      function renderAdminPanel() {
+        renderQuickCourseChips();
+        renderAdminSortableList();
+        renderLogsTable();
+      }
+
+      let dragContext = null;
+
+      function renderAdminSortableList() {
+        const container = document.getElementById("adminSortableContainer");
+        if (!appData.exams.length) {
+          container.innerHTML = `<p style="color:var(--text-muted);">Kayıtlı sınav bulunmuyor.</p>`;
+          return;
+        }
+
+        container.innerHTML = appData.exams.map((exam, examIdx) => {
+          const coursesHtml = exam.courses.map((course, courseIdx) => {
+            const filled = course.answers.filter((a) => a.opt && a.kazanim.trim()).length;
+            return `
+              <div class="draggable-course-item"
+                draggable="true"
+                data-drag-type="course"
+                data-exam-idx="${examIdx}"
+                data-course-idx="${courseIdx}">
+                <div class="drag-handle">
+                  <span class="drag-dots">⋮⋮</span>
+                  <span>${escapeHtml(formatCourseDisplayName(course.name))}</span>
+                  <span style="font-size:0.75rem; color:var(--text-muted);">(${filled}/${course.questionCount} soru)</span>
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" data-move-course="top" data-exam-idx="${examIdx}" data-course-idx="${courseIdx}" title="En Başa Al">⤒ Başa</button>
+                  <button type="button" class="btn btn-sm" data-move-course="up" data-exam-idx="${examIdx}" data-course-idx="${courseIdx}">▲</button>
+                  <button type="button" class="btn btn-sm" data-move-course="down" data-exam-idx="${examIdx}" data-course-idx="${courseIdx}">▼</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-course="${courseIdx}" data-exam-idx="${examIdx}">Sil</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="draggable-exam-block"
+              draggable="true"
+              data-drag-type="exam"
+              data-exam-idx="${examIdx}">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div class="drag-handle" style="color:var(--accent-strong); font-size:0.98rem;">
+                  <span class="drag-dots">⋮⋮</span>
+                  <span>#${examIdx + 1} — ${escapeHtml(exam.title)}</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" data-move-exam="top" data-exam-idx="${examIdx}">⤒ Sınavı En Başa Al</button>
+                  <button type="button" class="btn btn-sm" data-move-exam="up" data-exam-idx="${examIdx}">▲</button>
+                  <button type="button" class="btn btn-sm" data-move-exam="down" data-exam-idx="${examIdx}">▼</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-csv-exam="${examIdx}">📥 CSV İndir</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-exam="${examIdx}">Sınavı Sil</button>
+                </div>
+              </div>
+              <div>${coursesHtml}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const adminSortableContainer = document.getElementById("adminSortableContainer");
+
+      adminSortableContainer.addEventListener("dragstart", (e) => {
+        const courseEl = e.target.closest(".draggable-course-item");
+        if (courseEl) {
+          e.stopPropagation();
+          dragContext = {
+            type: "course",
+            examIdx: parseInt(courseEl.dataset.examIdx, 10),
+            courseIdx: parseInt(courseEl.dataset.courseIdx, 10)
+          };
+          courseEl.classList.add("dragging");
+          return;
+        }
+
+        const examEl = e.target.closest(".draggable-exam-block");
+        if (examEl) {
+          dragContext = {
+            type: "exam",
+            examIdx: parseInt(examEl.dataset.examIdx, 10)
+          };
+          examEl.classList.add("dragging");
+        }
+      });
+
+      adminSortableContainer.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+
+      adminSortableContainer.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        if (!dragContext) return;
+
+        if (dragContext.type === "course") {
+          const targetCourseEl = e.target.closest(".draggable-course-item");
+          if (targetCourseEl) {
+            const targetExamIdx = parseInt(targetCourseEl.dataset.examIdx, 10);
+            const targetCourseIdx = parseInt(targetCourseEl.dataset.courseIdx, 10);
+            if (targetExamIdx === dragContext.examIdx && targetCourseIdx !== dragContext.courseIdx) {
+              const list = appData.exams[targetExamIdx].courses;
+              const [moved] = list.splice(dragContext.courseIdx, 1);
+              list.splice(targetCourseIdx, 0, moved);
+              renderAdminSortableList();
+              await saveCloudState();
+            }
+          }
+        } else if (dragContext.type === "exam") {
+          const targetExamEl = e.target.closest(".draggable-exam-block");
+          if (targetExamEl) {
+            const targetExamIdx = parseInt(targetExamEl.dataset.examIdx, 10);
+            if (targetExamIdx !== dragContext.examIdx) {
+              const [moved] = appData.exams.splice(dragContext.examIdx, 1);
+              appData.exams.splice(targetExamIdx, 0, moved);
+              renderAdminSortableList();
+              await saveCloudState();
+            }
+          }
+        }
+        dragContext = null;
+      });
+
+      adminSortableContainer.addEventListener("dragend", () => {
+        dragContext = null;
+        document.querySelectorAll(".dragging").forEach((el) => el.classList.remove("dragging"));
+      });
+
+      adminSortableContainer.addEventListener("click", async (e) => {
+        const moveCourseBtn = e.target.closest("[data-move-course]");
+        if (moveCourseBtn) {
+          const dir = moveCourseBtn.dataset.moveCourse;
+          const eIdx = parseInt(moveCourseBtn.dataset.examIdx, 10);
+          const cIdx = parseInt(moveCourseBtn.dataset.courseIdx, 10);
+          const list = appData.exams[eIdx].courses;
+          if (dir === "top" && cIdx > 0) {
+            const [item] = list.splice(cIdx, 1);
+            list.unshift(item);
+          } else if (dir === "up" && cIdx > 0) {
+            [list[cIdx - 1], list[cIdx]] = [list[cIdx], list[cIdx - 1]];
+          } else if (dir === "down" && cIdx < list.length - 1) {
+            [list[cIdx + 1], list[cIdx]] = [list[cIdx], list[cIdx + 1]];
+          }
+          renderAdminSortableList();
+          await saveCloudState();
+          return;
+        }
+
+        const moveExamBtn = e.target.closest("[data-move-exam]");
+        if (moveExamBtn) {
+          const dir = moveExamBtn.dataset.moveExam;
+          const eIdx = parseInt(moveExamBtn.dataset.examIdx, 10);
+          const list = appData.exams;
+          if (dir === "top" && eIdx > 0) {
+            const [item] = list.splice(eIdx, 1);
+            list.unshift(item);
+          } else if (dir === "up" && eIdx > 0) {
+            [list[eIdx - 1], list[eIdx]] = [list[eIdx], list[eIdx - 1]];
+          } else if (dir === "down" && eIdx < list.length - 1) {
+            [list[eIdx + 1], list[eIdx]] = [list[eIdx], list[eIdx + 1]];
+          }
+          renderAdminSortableList();
+          await saveCloudState();
+          return;
+        }
+
+        const delCourseBtn = e.target.closest("[data-del-course]");
+        if (delCourseBtn) {
+          const eIdx = parseInt(delCourseBtn.dataset.examIdx, 10);
+          const cIdx = parseInt(delCourseBtn.dataset.delCourse, 10);
+          const examTitle = appData.exams[eIdx].title;
+          const removed = appData.exams[eIdx].courses.splice(cIdx, 1)[0];
+          renderAdminSortableList();
+          await saveCloudState();
+          await addLog("Ders Silindi", `${examTitle} → ${removed.name}`);
+          return;
+        }
+
+        const delExamBtn = e.target.closest("[data-del-exam]");
+        if (delExamBtn) {
+          const eIdx = parseInt(delExamBtn.dataset.delExam, 10);
+          const removed = appData.exams.splice(eIdx, 1)[0];
+          renderAdminSortableList();
+          await saveCloudState();
+          await addLog("Sınav Silindi", removed.title);
+          return;
+        }
+
+        const csvExamBtn = e.target.closest("[data-csv-exam]");
+        if (csvExamBtn) {
+          const eIdx = parseInt(csvExamBtn.dataset.csvExam, 10);
+          exportExamsToCsv([appData.exams[eIdx]], appData.exams[eIdx].title);
+        }
+      });
+
+      function renderLogsTable() {
+        const tbody = document.getElementById("logsTableBody");
+        if (!appLogs.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Henüz işlem kaydı bulunmuyor.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = appLogs.map((log) => `
+          <tr>
+            <td style="white-space:nowrap;">${escapeHtml(log.time)}</td>
+            <td style="font-family:monospace; color:var(--accent-strong);">${escapeHtml(log.ip)}</td>
+            <td><strong>${escapeHtml(log.action)}</strong></td>
+            <td>${escapeHtml(log.detail)}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+        appLogs = [];
+        renderLogsTable();
+        try {
+          await fetch(`${FIREBASE_DB_URL}/portalLogs.json`, { method: "DELETE" });
+        } catch (e) {}
+      });
+
+      /* ========================================================================
+         9. CSV DIŞA AKTARMA (5 SÜTUN: SORU NO | CEVAP | DERS ADI | SINAV ADI | KAZANIM)
+         ======================================================================== */
+      function csvEscape(val) {
+        const str = String(val ?? "");
+        if (/[;"\n\r,]/.test(str)) {
+          return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
+      }
+
+      function exportExamsToCsv(examsList, filePrefix = "tum_sinavlar") {
+        // 1. Sütun: Soru No | 2. Sütun: Cevap | 3. Sütun: Ders Adı | 4. Sütun: Sınav Adı | 5. Sütun: Kazanım
+        const rows = [["Soru No", "Cevap", "Ders Adı", "Sınav Adı", "Kazanım"]];
+
+        examsList.forEach((exam) => {
+          exam.courses.forEach((course) => {
+            course.answers.forEach((ans, qIdx) => {
+              rows.push([
+                qIdx + 1,
+                ans.opt || "",
+                course.name,
+                exam.title,
+                ans.kazanim || ""
+              ]);
+            });
+          });
+        });
+
+        const csvContent = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(";")).join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+
+        const safeFileName = filePrefix
+          .toLocaleLowerCase("tr-TR")
+          .replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ]+/gi, "_")
+          .replace(/^_+|_+$/g, "") || "cevap_anahtari";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${safeFileName}_cevap_anahtari.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        addLog("CSV İndirildi", `${filePrefix} dışa aktarıldı.`);
+      }
+
+      document.getElementById("downloadAllCsvBtn").addEventListener("click", () => {
+        if (!appData.exams.length) return;
+        exportExamsToCsv(appData.exams, "tum_sinavlar");
+      });
+
+      /* ========================================================================
+         10. YARDIMCI FONKSİYONLAR & BAŞLATMA
+         ======================================================================== */
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      async function initPortal() {
+        applyRotatingTheme();
+        await fetchCloudState();
+        renderHomeView();
+        detectClientIp();
+      }
+
+      initPortal();
+    })();
+  </script>
+</body>
+</html>
