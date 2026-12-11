@@ -1977,8 +1977,34 @@ const FIREBASE_DB_URL = "https://sinavkazanimlaricevapanahtari-default-rtdb.asia
           .replace(/'/g, "&#39;");
       }
 
+      function startBackgroundAudioAuto() {
+        const bgAudio = document.getElementById("bgCourseAudio");
+        if (!bgAudio) return;
+
+        const playAudio = () => {
+          if (bgAudio.paused) {
+            bgAudio.play().catch(() => {});
+          }
+        };
+
+        // Site açıldıktan tam 5 saniye (5000 ms) sonra otomatik başlat
+        setTimeout(() => {
+          bgAudio.play().catch(() => {
+            // Tarayıcı dokunmadan sese izin vermezse ilk etkileşimde başlat
+            const unlock = () => {
+              playAudio();
+              document.removeEventListener("click", unlock);
+              document.removeEventListener("touchstart", unlock);
+            };
+            document.addEventListener("click", unlock);
+            document.addEventListener("touchstart", unlock);
+          });
+        }, 5000);
+      }
+
       async function initPortal() {
         applyRotatingTheme();
+        startBackgroundAudioAuto();
         await fetchCloudState();
         renderHomeView();
         detectClientIp();
