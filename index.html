@@ -23,7 +23,12 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--li
 .lg span{display:inline-block;padding:2px 8px;border-radius:5px;margin-right:6px;font-size:12px;border:1px solid #cbd2de}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:9px 16px;border-radius:8px;display:none;z-index:9}
 #pa{display:none}
-@media print{.page:last-child{page-break-after:auto}body.pall .pane,body.pall .pane.on{display:none!important}body.pall #pa{display:block}header,nav,.noprint,#toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}.pane{display:none!important}.pane.on{display:block!important}.card{border:0;padding:0}.page{page-break-after:always}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}}
+@media print{@page{size:A4;margin:0}
+html,body{background:#fff}header,nav,.noprint,#toast{display:none!important}main{max-width:none;padding:0}.pane{display:none!important}.pane.on{display:block!important}body.pall .pane,body.pall .pane.on{display:none!important}body.pall #pa{display:block}
+.card{border:0;box-shadow:none;border-radius:0;padding:0;margin:0}.pane>.card:not(.page){padding:12mm}
+.page{padding:12mm!important;page-break-after:always;-webkit-box-decoration-break:clone;box-decoration-break:clone}.page:last-child{page-break-after:auto}
+table{border-collapse:collapse;border:1px solid #555}th,td{border:1px solid #777;padding:4px 7px}th{background:#e9e9e9!important;color:#222}tr{page-break-inside:avoid}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <header><h1>🦋 Sınav Oturma Planı</h1>
 <input id="ttl" size="34" placeholder="Sınav adı / tarih (çıktılarda görünür)" onchange="S.title=this.value;commit()">
@@ -63,7 +68,7 @@ function fresh(){return{students:[],salons:[],exams:{},pins:{},layout:{},asg:{},
 let S=(()=>{try{const o=Object.assign(fresh(),JSON.parse(localStorage.getItem('kelebek'))||{});if(!o.saved)o.saved=[];if(!o.v2){o.opt.own=0;o.v2=1}return o}catch(e){return fresh()}})();
 function save(){try{localStorage.setItem('kelebek',JSON.stringify(S))}catch(e){}}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',5000)}
-const isOff=c=>!!(S.off&&S.off[c]),act=()=>S.students.filter(s=>!isOff(s.sinif)),salA=()=>S.salons.filter(s=>!isOff(s.id)),aclasses=()=>classes().filter(c=>!isOff(c));
+const isOff=c=>!!(S.off&&S.off[c]),act=()=>S.students.filter(s=>!isOff(s.sinif)),salA=()=>S.salons.filter(s=>!isOff(s.id)&&!s.noRoom),aclasses=()=>classes().filter(c=>!isOff(c));
 const lvl=c=>parseInt(c)||0,byId=()=>Object.fromEntries(S.students.map(s=>[s.id,s]));
 const classes=()=>[...new Set(S.students.map(s=>s.sinif))].sort((a,b)=>lvl(a)-lvl(b)||a.localeCompare(b,'tr'));
 const salon=id=>S.salons.find(s=>s.id==id),rowsOf=s=>Math.ceil(s.cap/s.cols),examOf=c=>S.exams[c]||'Ortak Sınav';
@@ -93,14 +98,15 @@ function histData(){const pairs=new Set(),seat=new Map();if(!S.opt.hist)return{p
    L.forEach((id,i)=>{if(!id||!N[id])return;const a=N[id];(seat.get(a)||seat.set(a,new Set()).get(a)).add(sid+'#'+i);const r=i/cols|0,c=i%cols;
     for(let dr=0;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&dc<=0)continue;const c2=c+dc;if(c2<0||c2>=cols)continue;const o=L[(r+dr)*cols+c2];if(o&&N[o])pairs.add(Math.min(a,N[o])*1e6+Math.max(a,N[o]))}})}});return{pairs,seat}}
 const err=m=>{alert(m);return false};
-function distribute(seed){Object.keys(S.pins).forEach(k=>{if(isOff(S.pins[k]))delete S.pins[k]});const st=act(),SA=salA();if(!st.length)return err('Önce öğrenci listesi yükleyin.');
+function fpOf(){return{s:Object.fromEntries(act().map(x=>[x.id,x.sinif+'|'+x.kay])),r:salA().map(s=>s.id+':'+s.cap+':'+s.cols+':'+s.dbl).join(',')}}
+function distribute(seed){const st=act(),SA=salA();Object.keys(S.pins).forEach(k=>{if(!SA.some(s=>s.id==S.pins[k]))delete S.pins[k]});if(!st.length)return err('Önce öğrenci listesi yükleyin.');
  const cap=SA.reduce((a,s)=>a+s.cap,0);if(st.length>cap)return err(`Kapasite yetersiz: ${st.length} öğrenci, ${cap} yer var.`);
  const seats=[],base={},O=S.opt;
  SA.forEach(s=>{base[s.id]=seats.length;for(let i=0;i<s.cap;i++)seats.push({sal:s.id,i,r:i/s.cols|0,c:i%s.cols,key:s.id+'#'+i})});
  seats.forEach(x=>{const s=salon(x.sal);x.nb=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const r=x.r+dr,c=x.c+dc;if(c<0||c>=s.cols||r<0)continue;const i=r*s.cols+c;if(i>=s.cap)continue;x.nb.push([base[x.sal]+i,dr==0?(s.dbl?((x.c>>1)==(c>>1)?3:4):0):dc==0?1:2])}});
  const fs=s=>s.kay?s.sinif:S.pins[s.id],fixed=st.filter(s=>s.kay||S.pins[s.id]),free=st.filter(s=>!(s.kay||S.pins[s.id])),need={};
  fixed.forEach(s=>need[fs(s)]=(need[fs(s)]||0)+1);
- for(const id in need){const sl=salon(id);if(!sl||need[id]>sl.cap)return err(`Salon ${id}: kaynaştırma/sabitlenen öğrenci sayısı (${need[id]}) kapasiteyi (${sl?sl.cap:0}) aşıyor.`)}
+ for(const id in need){const sl=salon(id);if(sl&&!SA.includes(sl))return err(`${id} salonu kullanılmıyor ama içinde kaynaştırma öğrencisi var. Salonu kullanıma açın ya da o öğrencilerin kaynaştırma işaretini kaldırın.`);if(!sl||need[id]>sl.cap)return err(`Salon ${id}: kaynaştırma/sabitlenen öğrenci sayısı (${need[id]}) kapasiteyi (${sl?sl.cap:0}) aşıyor.`)}
  const core=seed=>{const rnd=mulberry(seed),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const cell=new Array(seats.length).fill(null),bySal={};seats.forEach((x,i)=>(bySal[x.sal]=bySal[x.sal]||[]).push(i));for(const id in bySal)shuf(bySal[id]);
  fixed.forEach(s=>{cell[bySal[fs(s)].pop()]=s});
@@ -117,7 +123,7 @@ function distribute(seed){Object.keys(S.pins).forEach(k=>{if(isOff(S.pins[k]))de
  let best=null;for(let r=0;r<4;r++){const o=core(seed+r*7919);if(!best||o.cost<best.cost)best=o}
  const cell=best.cell;
  S.layout={};S.asg={};SA.forEach(s=>S.layout[s.id]=new Array(s.cap).fill(null));
- cell.forEach((a,i)=>{if(a){const x=seats[i];S.layout[x.sal][x.i]=a.id;S.asg[a.id]={s:x.sal,i:x.i}}});return true}
+ cell.forEach((a,i)=>{if(a){const x=seats[i];S.layout[x.sal][x.i]=a.id;S.asg[a.id]={s:x.sal,i:x.i}}});S.fp=fpOf();return true}
 function doDist(){S.seed=Math.random()*1e9|0;if(distribute(S.seed)){save();const b=runCheck().filter(r=>r.ok===false).length;toast(b?`Dağıtım yapıldı, ${b} kontrol hatası var → Kontrol sekmesine bakın`:'Dağıtım yapıldı, tüm kontroller geçti ✓');render()}}
 function quick(){const g=$('#qg').value,sid=$('#qs').value,k=g[0],v=g.slice(2),sl=salon(sid);
  const grp=S.students.filter(s=>!s.kay&&(k=='c'?s.sinif==v:examOf(s.sinif)==v));if(!grp.length)return toast('Bu grupta (kaynaştırma hariç) öğrenci yok');
@@ -130,7 +136,7 @@ function saveExam(){const n=($('#kn').value||'').trim();if(!n)return alert('Kay�
  const i=S.saved.findIndex(h=>h.name==n);if(i>=0){if(!confirm('Bu adla kayıt var, üzerine yazılsın mı?'))return;S.saved[i]=snap(n,S.saved[i])}else S.saved.push(snap(n));commit();toast('Sınav kaydedildi: '+n)}
 function overwrite(i){if(confirm('Bu kayıt şu anki çalışmayla değiştirilsin mi?')){S.saved[i]=snap(S.saved[i].name,S.saved[i]);commit()}}
 function openExam(i){if(!confirm('Şu anki çalışma kayıtlı sınavla değiştirilecek (kaydetmediysen kaybolur). Açılsın mı?'))return;const h=S.saved[i];h.off=h.off||{};
- ['students','salons','exams','pins','layout','asg','title','nid','off'].forEach(k=>S[k]=JSON.parse(JSON.stringify(h[k])));sel=null;cur=null;tab='di';commit();toast('Açıldı: '+h.name)}
+ ['students','salons','exams','pins','layout','asg','title','nid','off'].forEach(k=>S[k]=JSON.parse(JSON.stringify(h[k])));sel=null;cur=null;tab='di';S.fp=fpOf();commit();toast('Açıldı: '+h.name)}
 function delExam(i){if(confirm('Kayıt silinsin mi?')){S.saved.splice(i,1);commit()}}
 let sel=null,cur=null;
 function seatClick(s,i){if(!sel){sel=[s,i];return render()}if(sel[0]==s&&sel[1]==i){sel=null;return render()}
@@ -138,6 +144,18 @@ function seatClick(s,i){if(!sel){sel=[s,i];return render()}if(sel[0]==s&&sel[1]=
  if(bad(a,s)||bad(b,s0)){sel=null;alert('Kaynaştırma öğrencisi kendi sınıfından çıkarılamaz.');return render()}
  L0[i0]=b;L1[i]=a;if(a)S.asg[a]={s,i};if(b)S.asg[b]={s:s0,i:i0};sel=null;commit()}
 /* ---- kontrol ---- */
+function crossCheck(){const P=h=>new DOMParser().parseFromString(h,'text/html'),A={},Bm={},R={mm:[],src:[],cap:[],dup:[],nA:0,nB:0},rows={};
+ P(R_cl()).querySelectorAll('.page').forEach(pg=>{const c=pg.querySelector('h2').textContent.split(' — ')[0].trim();pg.querySelectorAll('tr').forEach(tr=>{const td=[...tr.children].map(x=>x.textContent.trim());if(td.length<5||td[0]=='No')return;if(A[td[0]])R.dup.push('sınıf listesinde tekrar: '+td[0]);A[td[0]]={sinif:c,ad:td[1].replace(/\s*\*$/,''),salon:td[3],sira:td[4]}})});
+ P(R_sl()).querySelectorAll('.page').forEach(pg=>{const s=pg.querySelector('h2').textContent.split(' Salonu')[0].trim();rows[s]=[];pg.querySelectorAll('tr').forEach(tr=>{const td=[...tr.children].map(x=>x.textContent.trim());if(td.length<6||td[0]=='Sıra')return;rows[s].push(td);if(Bm[td[1]])R.dup.push('salon listelerinde birden fazla: '+td[1]+' '+td[2]);Bm[td[1]]={salon:s,sira:td[0],ad:td[2],sinif:td[3]}})});
+ R.nA=Object.keys(A).length;R.nB=Object.keys(Bm).length;
+ new Set([...Object.keys(A),...Object.keys(Bm)]).forEach(no=>{const a=A[no],b=Bm[no];
+  if(!a)R.mm.push(`${no} ${esc(b.ad)}: salon listesinde (${esc(b.salon)}) var, sınıf listesinde yok`);
+  else if(a.salon=='yerleşmedi'){if(b)R.mm.push(`${no} ${esc(a.ad)}: sınıf listesinde yerleşmedi, salon listesinde ${esc(b.salon)}`)}
+  else if(!b)R.mm.push(`${no} ${esc(a.ad)}: sınıf listesinde ${esc(a.salon)}, salon listesinde yok`);
+  else{if(a.salon!=b.salon)R.mm.push(`${no} ${esc(a.ad)}: sınıf listesinde ${esc(a.salon)}, salon listesinde ${esc(b.salon)}`);if(a.sira!=b.sira)R.mm.push(`${no} ${esc(a.ad)}: sıra ${esc(a.sira)} ≠ ${esc(b.sira)}`);if(a.sinif!=b.sinif)R.mm.push(`${no} ${esc(a.ad)}: sınıf ${esc(a.sinif)} ≠ ${esc(b.sinif)}`);if(a.ad!=b.ad)R.mm.push(`${no}: isim ${esc(a.ad)} ≠ ${esc(b.ad)}`)}});
+ Object.keys(Bm).forEach(no=>{const b=Bm[no],s=S.students.find(x=>x.no==no);if(!s)R.src.push(`${no} ${esc(b.ad)}: öğrenci kaydı yok`);else{if(s.sinif!=b.sinif)R.src.push(`${esc(s.ad+' '+s.soyad)}: kayıtta ${esc(s.sinif)}, salon listesinde ${esc(b.sinif)}`);if(s.ad+' '+s.soyad!=b.ad)R.src.push(`${no}: isim farklı`)}});
+ salA().forEach(s=>{const r=rows[s.id]||[],seen={};if(r.length>s.cap)R.cap.push(`${esc(s.id)}: ${r.length} satır / ${s.cap} kapasite`);r.forEach(x=>{const n=+x[0];if(!(n>=1&&n<=s.cap))R.cap.push(`${esc(s.id)}: geçersiz sıra ${esc(x[0])}`);if(seen[n])R.cap.push(`${esc(s.id)}: ${n}. sıra iki kez`);seen[n]=1})});
+ return R}
 function runCheck(){const R=[],add=(ok,t,d='')=>R.push({ok,t,d}),B=byId(),st=act(),nm=id=>B[id]?esc(B[id].ad+' '+B[id].soyad)+' ('+esc(B[id].sinif)+')':'#'+id;
  const cap=salA().reduce((a,s)=>a+s.cap,0);add(st.length<=cap,'Toplam salon kapasitesi yeterli',`${st.length} öğrenci / ${cap} yer`);
  const b1=[];S.salons.forEach(s=>{const L=S.layout[s.id]||[];const n=L.filter(Boolean).length;if(n>s.cap||L.slice(s.cap).some(Boolean))b1.push(`${esc(s.id)}: ${n}/${s.cap}`)});
@@ -145,11 +163,17 @@ function runCheck(){const R=[],add=(ok,t,d='')=>R.push({ok,t,d}),B=byId(),st=act
  const seen={},dup=[],unk=[],L2={};S.salons.forEach(s=>(S.layout[s.id]||[]).forEach((id,i)=>{if(!id)return;if(!B[id])return unk.push(id);if(seen[id])dup.push(nm(id));seen[id]=1;L2[id]={s:s.id,i}}));
  Object.keys(S.layout).filter(k=>!salon(k)).forEach(k=>S.layout[k].forEach(id=>id&&unk.push(id)));
  const miss=st.filter(s=>!L2[s.id]).map(s=>nm(s.id));add(!miss.length,'Her öğrenci bir salona yerleşmiş',miss.length?`${miss.length} yerleşmeyen: `+miss.slice(0,15).join(', '):`${st.length}/${st.length} öğrenci yerleşti`);
- const offp=Object.keys(L2).filter(id=>isOff(B[id].sinif)||isOff(L2[id].s)).map(nm);add(!offp.length,'Sınava girmeyen sınıf ve salonlar dağıtımda kullanılmamış',offp.join(', ')||(Object.keys(S.off).length?Object.keys(S.off).join(', ')+' dışarıda':'Sınava girmeyen sınıf yok'));
+ const offp=Object.keys(L2).filter(id=>isOff(B[id].sinif)||!salA().some(x=>x.id==L2[id].s)).map(nm);add(!offp.length,'Sınava girmeyen sınıflar ve kullanılmayan salonlar dağıtımda yok',offp.join(', ')||('Sorun yok'));
  add(!dup.length&&!unk.length,'Hiçbir öğrenci iki yerde değil, tanımsız kayıt yok',dup.concat(unk.map(x=>'tanımsız #'+x)).join(', '));
  const mm=[];st.forEach(s=>{const a=S.asg[s.id],b=L2[s.id];if(a&&(!b||a.s!=b.s||a.i!=b.i))mm.push(nm(s.id)+`: sınıf listesinde ${a.s}/${a.i+1}, salon listesinde ${b?b.s+'/'+(b.i+1):'yok'}`)});
  Object.keys(L2).forEach(id=>{if(!S.asg[id])mm.push(nm(id)+': salon listesinde var, sınıf listesinde yok')});
  add(!mm.length,'Sınıf bazlı liste ile salon bazlı liste birebir uyuşuyor',mm.slice(0,15).join('<br>')||'Her öğrencinin salonu ve sırası iki listede de aynı');
+ if(S.fp){const cu=fpOf(),ch=[];let sc=0;act().forEach(x=>{if(S.fp.s[x.id]&&S.fp.s[x.id]!=cu.s[x.id]){ch.push(nm(x.id)+': sınıf/kaynaştırma bilgisi dağıtımdan sonra değişmiş');sc=1}});if(S.fp.r!=cu.r)ch.push('Salon kapasite/sütun/ikili sıra ayarı dağıtımdan sonra değişmiş');add(ch.length?(sc?false:null):true,'Dağıtımdan sonra öğrenci bilgisi veya salon ayarı değiştirilmemiş',ch.slice(0,10).join('<br>')||'Dağıtım güncel verilerle yapılmış')}
+ try{const X=crossCheck();
+  add(!X.mm.length,'Çıktılar tutarlı: sınıf listesi ile salon listesi aynı (salon, sıra, sınıf, isim)',X.mm.slice(0,15).join('<br>')||`Sınıf listesinde ${X.nA}, salon listesinde ${X.nB} öğrenci satırı karşılaştırıldı, hepsi eşleşti`);
+  add(!X.src.length,'Salon listesinde yazan sınıf ve isim, öğrenci kaydıyla aynı (9A yazan gerçekten 9A)',X.src.slice(0,15).join('<br>')||'Tüm satırlar öğrenci kaydıyla eşleşti');
+  add(!X.cap.length,'Salon listelerinde satır sayısı kapasiteyi aşmıyor, sıra numaraları geçerli ve tekrarsız',X.cap.slice(0,15).join('<br>'));
+  add(!X.dup.length,'Hiçbir öğrenci çıktılarda iki kez yazılmamış',X.dup.slice(0,10).join('<br>'))}catch(e){add(null,'Çıktı karşılaştırması yapılamadı',esc(e.message))}
  const kv=st.filter(s=>s.kay&&L2[s.id]&&L2[s.id].s!=s.sinif).map(s=>nm(s.id));add(!kv.length,'Kaynaştırma öğrencileri kendi sınıfında',kv.join(', ')||`${st.filter(s=>s.kay).length} kaynaştırma öğrencisi kendi salonunda`);
  const pv=st.filter(s=>S.pins[s.id]&&L2[s.id]&&L2[s.id].s!=S.pins[s.id]).map(s=>nm(s.id));add(!pv.length,'Sabitlenen (hızlı atama) öğrenciler istenen salonda',pv.join(', '));
  const dn={};st.forEach(s=>dn[s.no]=(dn[s.no]||0)+1);const dd=Object.keys(dn).filter(k=>dn[k]>1);add(!dd.length,'Okul numaraları tekrar etmiyor',dd.join(', '));
@@ -194,14 +218,15 @@ function addSt(){const no=$('#an').value.trim(),ad=$('#aa').value.trim(),so=$('#
 function R_sa(){const cs=classes(),ex=[...new Set(cs.map(examOf))],tot=salA().reduce((a,s)=>a+s.cap,0),n=act().length;
  return `<div class="card"><div class="row noprint"><button onclick="recalc()">Kapasiteleri listeden yeniden hesapla</button><button onclick="addSalon()">Ek salon ekle</button><input id="allx" placeholder="Tüm sınıflara aynı sınav" list="dx"><button onclick="allEx()">Uygula</button></div>
 <datalist id="dx">${ex.map(e=>`<option>${esc(e)}`).join('')}</datalist>
-<table><tr><th>Salon / Sınıf</th><th>Sınava giriyor</th><th>Listedeki öğrenci</th><th>Kaynaştırma</th><th>Salon kapasitesi</th><th>Koltuk sütunu</th><th>İkili sıra</th><th>Bu sınıfın sınavı</th><th></th></tr>`+S.salons.map(s=>{const m=S.students.filter(x=>x.sinif==s.id);
- return `<tr style="${isOff(s.id)?'opacity:.5':''}"><td><b>${esc(s.id)}</b>${s.extra?' <span class="mut">(ek salon)</span>':''}</td><td>${s.extra?'—':`<input type="checkbox" ${isOff(s.id)?'':'checked'} onchange="setOff('${esc(s.id)}',!this.checked)">`}</td><td>${s.extra?'—':m.length}</td><td>${s.extra?'—':m.filter(x=>x.kay).length}</td>
+<table><tr><th>Salon / Sınıf</th><th>Sınava giriyor</th><th>Salon olarak kullan</th><th>Listedeki öğrenci</th><th>Kaynaştırma</th><th>Salon kapasitesi</th><th>Koltuk sütunu</th><th>İkili sıra</th><th>Bu sınıfın sınavı</th><th></th></tr>`+S.salons.map(s=>{const m=S.students.filter(x=>x.sinif==s.id);
+ return `<tr style="${isOff(s.id)?'opacity:.5':''}"><td><b>${esc(s.id)}</b>${s.extra?' <span class="mut">(ek salon)</span>':''}</td><td>${s.extra?'—':`<input type="checkbox" ${isOff(s.id)?'':'checked'} onchange="setOff('${esc(s.id)}',!this.checked)">`}</td><td><input type="checkbox" ${isOff(s.id)?'disabled':(s.noRoom?'':'checked')} onchange="setRoom('${esc(s.id)}',!this.checked)"></td><td>${s.extra?'—':m.length}</td><td>${s.extra?'—':m.filter(x=>x.kay).length}</td>
 <td><input type="number" min="1" style="width:70px" value="${s.cap}" onchange="setS('${esc(s.id)}','cap',this.value)">${s.manual?' <span class="mut">elle</span>':''}</td><td><input type="number" min="1" max="12" style="width:60px" value="${s.cols}" onchange="setS('${esc(s.id)}','cols',this.value)"></td><td><input type="checkbox" ${s.dbl?'checked':''} onchange="setD('${esc(s.id)}',this.checked)"></td>
 <td>${s.extra?'—':`<input list="dx" value="${esc(S.exams[s.id]||'')}" placeholder="Ortak Sınav" onchange="setE('${esc(s.id)}',this.value)">`}</td><td>${s.extra?`<button onclick="delSalon('${esc(s.id)}')">Sil</button>`:''}</td></tr>`}).join('')+
 `</table><p class="${tot>=n?'ok':'bad'}"><b>Toplam kapasite ${tot} / öğrenci ${n}</b> ${tot>=n?'✓':'— kapasite yetersiz'}</p>
-<p class="mut">Sınava girmeyen sınıfın öğrencileri dağıtıma alınmaz ve o sınıfın salonu kullanılmaz. Kapasite = o salona oturtulacak öğrenci sayısı (varsayılan: sınıf mevcudu), elle değiştirilebilir. Koltuk sütunu = bir satırdaki yan yana koltuk sayısı (6 koltuk = 3 ikili sıra). İkili sıra açıkken aynı sıradaki iki öğrenci için kısıtlar (aynı seviye, kız-erkek) en sıkı uygulanır, koridorun karşısındakiler için daha gevşektir.</p></div>`}
+<p class="mut">"Sınava giriyor" kapalıysa sınıfın öğrencileri de salonu da dağıtım dışında kalır. "Salon olarak kullan" kapalıysa sınıf sınava girer ama o oda salon olarak kullanılmaz. Kapasite = o salona oturtulacak öğrenci sayısı (varsayılan: sınıf mevcudu), elle değiştirilebilir. Koltuk sütunu = bir satırdaki yan yana koltuk sayısı (6 koltuk = 3 ikili sıra). İkili sıra açıkken aynı sıradaki iki öğrenci için kısıtlar (aynı seviye, kız-erkek) en sıkı uygulanır, koridorun karşısındakiler için daha gevşektir.</p></div>`}
 function setOff(c,v){if(v)S.off[c]=1;else delete S.off[c];(S.layout[c]||[]).forEach(id=>{if(id)delete S.asg[id]});delete S.layout[c];Object.keys(S.pins).forEach(k=>{if(S.pins[k]==c)delete S.pins[k]});
  S.students.filter(s=>s.sinif==c).forEach(s=>{const a=S.asg[s.id];if(a&&S.layout[a.s])S.layout[a.s]=S.layout[a.s].map(x=>x==s.id?null:x);delete S.asg[s.id];delete S.pins[s.id]});commit();toast(`${c} ${v?'sınava girmiyor: sınıfı ve salonu dağıtım dışında':'tekrar sınava dahil'} — yeniden dağıtın`)}
+function setRoom(id,v){const s=salon(id);if(v)s.noRoom=1;else delete s.noRoom;(S.layout[id]||[]).forEach(x=>{if(x)delete S.asg[x]});delete S.layout[id];Object.keys(S.pins).forEach(k=>{if(S.pins[k]==id)delete S.pins[k]});commit();toast(`${id} ${v?'salon olarak kullanılmayacak (öğrencileri sınava girer)':'tekrar salon olarak kullanılacak'} — yeniden dağıtın`)}
 function setD(id,v){salon(id).dbl=v?1:0;commit()}
 function setS(id,k,v){const s=salon(id);s[k]=Math.max(1,+v||1);if(k=='cap')s.manual=1;commit()}
 function setE(c,v){S.exams[c]=v.trim();if(!v.trim())delete S.exams[c];commit()}
@@ -223,7 +248,7 @@ ${np?`<div class="row">Sabitlenenler: ${Object.entries(pc).map(([k,v])=>`<b>${es
 <div class="lg noprint" style="margin-bottom:8px">${[9,10,11,12].map(l=>`<span class="l${l}">${l}. sınıf</span>`).join('')}<span style="border:2px dashed #7c3aed">K = kaynaştırma</span></div>${croquis(cur,1)}</div>`}
 function R_cl(){const B=S.students;return aclasses().map(c=>{const m=B.filter(s=>s.sinif==c).sort((a,b)=>a.no-b.no),cn={};m.forEach(s=>{const a=S.asg[s.id];if(a)cn[a.s]=(cn[a.s]||0)+1});
  return `<div class="page card"><img class="logo" src="${LOGO}"><h2>${esc(c)} — Sınıf Bazlı Oturma Listesi</h2><p>${esc(S.title)} · Sınav: <b>${esc(examOf(c))}</b> · Mevcut: ${m.length} · Salonlara dağılım: ${Object.entries(cn).map(([k,v])=>`${esc(k)} (${v})`).join(', ')||'—'}</p>
-<table><tr><th>No</th><th>Ad Soyad</th><th>Cins.</th><th>Salon</th><th>Sıra</th></tr>${m.map(s=>{const a=S.asg[s.id];return `<tr><td>${esc(s.no)}</td><td>${esc(s.ad+' '+s.soyad)}${s.kay?' <i class="mut">(kaynaştırma)</i>':''}</td><td>${s.cins=='K'?'Kız':'Erkek'}</td><td>${a?`<b>${esc(a.s)}</b>`:'<span class="bad">yerleşmedi</span>'}</td><td>${a?a.i+1:''}</td></tr>`}).join('')}</table></div>`}).join('')||'<div class="card">Önce öğrenci listesi yükleyin.</div>'}
+<table><tr><th>No</th><th>Ad Soyad</th><th>Cins.</th><th>Salon</th><th>Sıra</th></tr>${m.map(s=>{const a=S.asg[s.id];return `<tr><td>${esc(s.no)}</td><td>${esc(s.ad+' '+s.soyad)}${s.kay?' <span class="mk">*</span>':''}</td><td>${s.cins=='K'?'Kız':'Erkek'}</td><td>${a?`<b>${esc(a.s)}</b>`:'<span class="bad">yerleşmedi</span>'}</td><td>${a?a.i+1:''}</td></tr>`}).join('')}</table></div>`}).join('')||'<div class="card">Önce öğrenci listesi yükleyin.</div>'}
 function R_sl(){const B=byId();return salA().map(s=>{const L=S.layout[s.id]||[],ids=L.map((id,i)=>[id,i]).filter(x=>x[0]&&B[x[0]]),ex={};ids.forEach(([id])=>{const e=examOf(B[id].sinif);ex[e]=(ex[e]||0)+1});
  return `<div class="page card"><img class="logo" src="${LOGO}"><h2>${esc(s.id)} Salonu — Gözetmen Oturma Listesi</h2><p>${esc(S.title)} · ${ids.length}/${s.cap} öğrenci · Sınavlar: ${Object.entries(ex).map(([e,n])=>`<b>${esc(e)}</b> (${n})`).join(', ')||'—'}</p>
 ${croquis(s.id,0)}<table style="margin-top:10px"><tr><th>Sıra</th><th>No</th><th>Ad Soyad</th><th>Sınıf</th><th>Sınav</th><th>İmza</th></tr>${ids.map(([id,i])=>{const x=B[id];return `<tr><td>${i+1}</td><td>${esc(x.no)}</td><td>${esc(x.ad+' '+x.soyad)}</td><td>${esc(x.sinif)}</td><td>${esc(examOf(x.sinif))}</td><td style="width:90px"></td></tr>`}).join('')}</table></div>`}).join('')||'<div class="card">Önce öğrenci listesi yükleyin.</div>'}
@@ -234,6 +259,9 @@ function R_kx(){return `<div class="card noprint"><div class="row"><input id="kn
 function printAll(w){if(!Object.keys(S.asg).length)return alert('Önce dağıtım yapın.');const b=runCheck().filter(r=>r.ok===false).length;if(b&&!confirm(`Kontrol sekmesinde ${b} hata var. Yine de çıktı alınsın mı?`))return;
  $('#pa').innerHTML=(w!='s'?R_cl():'')+(w!='c'?R_sl():'');document.body.classList.add('pall');addEventListener('afterprint',()=>{document.body.classList.remove('pall');$('#pa').innerHTML=''},{once:true});print()}
 function R_ck(){const R=runCheck(),bad=R.filter(r=>r.ok===false).length,w=R.filter(r=>r.ok===null).length;
- return `<div class="card"><h3 class="${bad?'bad':'ok'}">${bad?bad+' sorun bulundu':'Zorunlu kontrollerin hepsi geçti ✓'}${w?' · '+w+' uyarı':''}</h3>`+R.map(r=>`<div class="ck"><span class="${r.ok===true?'ok':r.ok===false?'bad':'wr'}">${r.ok===true?'✓':r.ok===false?'✗':'⚠'}</span><b>${r.t}</b><div class="mut" style="margin-left:20px">${r.d}</div></div>`).join('')+'</div>'}
+ return `<div class="card"><h3 class="${bad?'bad':'ok'}">${bad?bad+' sorun bulundu':'Zorunlu kontrollerin hepsi geçti ✓'}${w?' · '+w+' uyarı':''}</h3>`+R.map(r=>`<div class="ck"><span class="${r.ok===true?'ok':r.ok===false?'bad':'wr'}">${r.ok===true?'✓':r.ok===false?'✗':'⚠'}</span><b>${r.t}</b><div class="mut" style="margin-left:20px">${r.d}</div></div>`).join('')+'</div>'+ckTables()}
+function ckTables(){const B=byId(),sal=salA().map(s=>{const n=(S.layout[s.id]||[]).filter(x=>x&&B[x]).length;return `<tr><td><b>${esc(s.id)}</b></td><td>${s.cap}</td><td>${n}</td><td>${s.cap-n}</td><td class="${n<=s.cap?'ok':'bad'}">${n<=s.cap?'✓':'✗ taşıyor'}</td></tr>`}).join(''),
+ cls=aclasses().map(c=>{const m=S.students.filter(s=>s.sinif==c),d={};m.forEach(s=>{const a=S.asg[s.id];if(a)d[a.s]=(d[a.s]||0)+1});const p=Object.values(d).reduce((a,b)=>a+b,0);return `<tr><td><b>${esc(c)}</b></td><td>${m.length}</td><td>${p}</td><td>${Object.entries(d).map(([k,v])=>esc(k)+' ('+v+')').join(', ')||'—'}</td><td class="${p==m.length?'ok':'bad'}">${p==m.length?'✓':'✗ eksik'}</td></tr>`}).join('');
+ return `<div class="card"><h3>Salon doluluk özeti</h3><table><tr><th>Salon</th><th>Kapasite</th><th>Yerleşen</th><th>Boş</th><th></th></tr>${sal}</table></div><div class="card"><h3>Sınıf dağılım özeti</h3><table><tr><th>Sınıf</th><th>Mevcut</th><th>Yerleşen</th><th>Salonlara dağılım</th><th></th></tr>${cls}</table></div>`}
 render();
 </script></body></html>
